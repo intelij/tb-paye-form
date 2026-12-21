@@ -11,6 +11,15 @@ actually interact with the form and complete it.
 The same problem appears to affect the form under the user profile in the
 dashboard — it doesn't seem to work either.
 
+## Walkthrough
+
+Watch the redesigned form in action — a complete submission from start to
+confirmation:
+
+<video src="https://github.com/intelij/tb-paye-form/raw/main/walkthrough.mp4" controls muted width="720"></video>
+
+[▶ Download the walkthrough video](walkthrough.mp4)
+
 ## The idea
 
 This redesign is offered in the hope that it inspires the group's Dev Team to
