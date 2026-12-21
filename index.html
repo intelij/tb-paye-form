@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PAYE Registration Form — Thorn Baker Group</title>
+  <meta name="description" content="You've started a new job with us — great news! Now we need to get you paid. Complete this form to register for PAYE payroll.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- ============ HEADER ============ -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#">
+        <span class="brand-mark">TB</span>
+        <span class="brand-name">Thorn Baker <em>Group</em></span>
+      </a>
+      <nav class="header-meta">
+        <span class="badge badge-secure" title="Your data is encrypted">
+          <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M12 1 3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm0 10.99h7c-.53 4.12-3.28 7.79-7 8.94V12H5V6.3l7-3.11v8.8z"/></svg>
+          Secure form
+        </span>
+        <span class="badge badge-draft" id="draftBadge" hidden>Draft saved</span>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ============ HERO ============ -->
+  <section class="hero">
+    <div class="container">
+      <ol class="breadcrumbs" aria-label="Breadcrumb">
+        <li><a href="#">Home</a></li>
+        <li aria-current="page">PAYE Registration Form</li>
+      </ol>
+      <h1>PAYE Registration</h1>
+      <p class="hero-blurb">
+        You've started a new job with us — great news! Now we need to get you paid.
+        Please complete this form as fully as you can to ensure there are no delays with payroll.
+      </p>
+      <div class="hero-meta">
+        <span class="meta-pill">
+          <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path fill="currentColor" d="M12 22a10 10 0 1 1 0-20 10 10 0 0 1 0 20zm1-10.4V6h-2v6.4l4.5 4.5 1.4-1.4-3.9-3.9z"/></svg>
+          ~5 minutes
+        </span>
+        <span class="meta-pill">
+          <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path fill="currentColor" d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg>
+          Auto-saves your progress
+        </span>
+      </div>
+    </div>
+  </section>
+
+  <main class="container layout">
+
+    <!-- ============ FORM COLUMN ============ -->
+    <div class="form-column">
+
+      <!-- Stepper -->
+      <nav class="stepper" id="stepper" aria-label="Form progress">
+        <div class="stepper-track"><div class="stepper-fill" id="stepperFill"></div></div>
+        <ol id="stepperList"></ol>
+      </nav>
+
+      <form id="payeForm" novalidate autocomplete="on">
+
+        <!-- ===== STEP 1: PERSONAL ===== -->
+        <section class="step-panel" data-step="0" data-title="Personal">
+          <div class="panel-head">
+            <span class="panel-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 12a5 5 0 1 0-5-5 5 5 0 0 0 5 5zm0 2c-3.34 0-10 1.67-10 5v3h20v-3c0-3.33-6.66-5-10-5z"/></svg>
+            </span>
+            <div>
+              <h2>Personal details</h2>
+              <p>Exactly as they appear on your official documents.</p>
+            </div>
+          </div>
+
+          <div class="field-grid">
+            <div class="field field-sm">
+              <label for="title">Title</label>
+              <select id="title" name="title">
+                <option value="">Select…</option>
+                <option>Mr</option><option>Mrs</option><option>Ms</option>
+                <option>Miss</option><option>Mx</option><option>Dr</option>
+              </select>
+            </div>
+            <div class="field field-sm">
+              <label for="dob">Date of birth <span class="req">*</span></label>
+              <input type="date" id="dob" name="dob" required max="2010-12-31">
+              <p class="field-error" data-error-for="dob"></p>
+            </div>
+            <div class="field field-3">
+              <label for="firstName">First name <span class="req">*</span></label>
+              <input type="text" id="firstName" name="firstName" required autocomplete="given-name" placeholder="e.g. Alex">
+              <p class="field-error" data-error-for="firstName"></p>
+            </div>
+            <div class="field field-3">
+              <label for="middleName">Middle name(s)</label>
+              <input type="text" id="middleName" name="middleName" autocomplete="additional-name" placeholder="Optional">
+            </div>
+            <div class="field field-3">
+              <label for="lastName">Last name <span class="req">*</span></label>
+              <input type="text" id="lastName" name="lastName" required autocomplete="family-name" placeholder="e.g. Smith">
+              <p class="field-error" data-error-for="lastName"></p>
+            </div>
+            <div class="field">
+              <label for="niNumber">National Insurance number <span class="req">*</span></label>
+              <input type="text" id="niNumber" name="niNumber" required placeholder="QQ 12 34 56 A" autocomplete="off" inputmode="text" maxlength="13" class="mono">
+              <p class="field-hint">Found on your NI card, payslips or HMRC letters — e.g. QQ123456A.</p>
+              <p class="field-error" data-error-for="niNumber"></p>
+            </div>
+            <div class="field">
+              <label for="gender">Gender <span class="opt">(optional)</span></label>
+              <select id="gender" name="gender">
+                <option value="">Prefer not to say</option>
+                <option>Female</option><option>Male</option>
+                <option>Non-binary</option><option>Other</option>
+              </select>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===== STEP 2: CONTACT ===== -->
+        <section class="step-panel" data-step="1" data-title="Contact" hidden>
+          <div class="panel-head">
+            <span class="panel-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path fill="currentColor" d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/></svg>
+            </span>
+            <div>
+              <h2>Contact &amp; address</h2>
+              <p>How we reach you and where your documents are sent.</p>
+            </div>
+          </div>
+
+          <div class="field-grid">
+            <div class="field">
+              <label for="email">Email address <span class="req">*</span></label>
+              <input type="email" id="email" name="email" required autocomplete="email" placeholder="you@example.com">
+              <p class="field-error" data-error-for="email"></p>
+            </div>
+            <div class="field">
+              <label for="phone">Mobile number <span class="req">*</span></label>
+              <input type="tel" id="phone" name="phone" required autocomplete="tel" inputmode="tel" placeholder="07--- --- ---">
+              <p class="field-error" data-error-for="phone"></p>
+            </div>
+            <div class="field field-full">
+              <label for="address1">Address line 1 <span class="req">*</span></label>
+              <input type="text" id="address1" name="address1" required autocomplete="address-line1" placeholder="House number and street">
+              <p class="field-error" data-error-for="address1"></p>
+            </div>
+            <div class="field field-full">
+              <label for="address2">Address line 2</label>
+              <input type="text" id="address2" name="address2" autocomplete="address-line2" placeholder="Flat, building, area (optional)">
+            </div>
+            <div class="field">
+              <label for="town">Town / City <span class="req">*</span></label>
+              <input type="text" id="town" name="town" required autocomplete="address-level2" placeholder="e.g. Nottingham">
+              <p class="field-error" data-error-for="town"></p>
+            </div>
+            <div class="field">
+              <label for="postcode">Postcode <span class="req">*</span></label>
+              <input type="text" id="postcode" name="postcode" required autocomplete="postal-code" placeholder="NG1 6DQ" class="mono">
+              <p class="field-error" data-error-for="postcode"></p>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===== STEP 3: EMPLOYMENT ===== -->
+        <section class="step-panel" data-step="2" data-title="Employment" hidden>
+          <div class="panel-head">
+            <span class="panel-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path fill="currentColor" d="M20 6h-4V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2H4a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2zm-10-2h4v2h-4V4z"/></svg>
+            </span>
+            <div>
+              <h2>Your role with us</h2>
+              <p>Tell us where you've been placed.</p>
+            </div>
+          </div>
+
+          <div class="field-grid">
+            <div class="field">
+              <label for="division">Division <span class="req">*</span></label>
+              <select id="division" name="division" required>
+                <option value="">Select…</option>
+                <option value="Construction">Thorn Baker Construction</option>
+                <option value="Industrial">Thorn Baker Industrial</option>
+                <option value="FM">Thorn Baker Facilities Management</option>
+              </select>
+              <p class="field-error" data-error-for="division"></p>
+            </div>
+            <div class="field">
+              <label for="branch">Registering branch <span class="req">*</span></label>
+              <select id="branch" name="branch" required>
+                <option value="">Select…</option>
+                <option>Nottingham</option><option>Birmingham</option>
+                <option>Bristol</option><option>Chesterfield</option>
+                <option>Hucknall</option><option>Leeds</option>
+                <option>Leicester</option><option>Mansfield</option>
+                <option>Sutton-in-Ashfield</option>
+              </select>
+              <p class="field-error" data-error-for="branch"></p>
+            </div>
+            <div class="field">
+              <label for="jobTitle">Job title / role <span class="req">*</span></label>
+              <input type="text" id="jobTitle" name="jobTitle" required placeholder="e.g. CSCS Labourer">
+              <p class="field-error" data-error-for="jobTitle"></p>
+            </div>
+            <div class="field">
+              <label for="startDate">First day of work <span class="req">*</span></label>
+              <input type="date" id="startDate" name="startDate" required>
+              <p class="field-error" data-error-for="startDate"></p>
+            </div>
+            <div class="field field-full">
+              <label for="consultant">Your consultant's name <span class="opt">(optional)</span></label>
+              <input type="text" id="consultant" name="consultant" placeholder="Who placed you?">
+            </div>
+          </div>
+        </section>
+
+        <!-- ===== STEP 4: BANK ===== -->
+        <section class="step-panel" data-step="3" data-title="Bank" hidden>
+          <div class="panel-head">
+            <span class="panel-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path fill="currentColor" d="M4 10h16v10H4zM2 6l10-5 10 5v2H2z"/></svg>
+            </span>
+            <div>
+              <h2>Bank details</h2>
+              <p>Where your wages will be paid. Double-check these carefully.</p>
+            </div>
+          </div>
+
+          <div class="field-grid">
+            <div class="field field-full">
+              <label for="accountName">Account holder name <span class="req">*</span></label>
+              <input type="text" id="accountName" name="accountName" required placeholder="Name as it appears on the account">
+              <p class="field-error" data-error-for="accountName"></p>
+            </div>
+            <div class="field">
+              <label for="bankName">Bank / building society <span class="req">*</span></label>
+              <input type="text" id="bankName" name="bankName" required placeholder="e.g. Barclays">
+              <p class="field-error" data-error-for="bankName"></p>
+            </div>
+            <div class="field">
+              <label for="sortCode">Sort code <span class="req">*</span></label>
+              <input type="text" id="sortCode" name="sortCode" required placeholder="00-00-00" inputmode="numeric" maxlength="8" class="mono">
+              <p class="field-error" data-error-for="sortCode"></p>
+            </div>
+            <div class="field">
+              <label for="accountNumber">Account number <span class="req">*</span></label>
+              <input type="text" id="accountNumber" name="accountNumber" required placeholder="8 digits" inputmode="numeric" maxlength="8" class="mono">
+              <p class="field-error" data-error-for="accountNumber"></p>
+            </div>
+            <div class="field">
+              <label for="rollNumber">Building society roll number <span class="opt">(optional)</span></label>
+              <input type="text" id="rollNumber" name="rollNumber" class="mono" placeholder="Only if your account has one">
+            </div>
+          </div>
+        </section>
+
+        <!-- ===== STEP 5: TAX ===== -->
+        <section class="step-panel" data-step="4" data-title="Tax" hidden>
+          <div class="panel-head">
+            <span class="panel-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path fill="currentColor" d="M19 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2zM9 17H7v-7h2zm4 0h-2V7h2zm4 0h-2v-4h2z"/></svg>
+            </span>
+            <div>
+              <h2>Starter declaration</h2>
+              <p>This sets your tax code until we receive your P45 or HMRC instructions.</p>
+            </div>
+          </div>
+
+          <fieldset class="choice-group" id="starterStatement">
+            <legend class="choice-legend">Choose the statement that applies to you <span class="req">*</span></legend>
+
+            <label class="choice-card">
+              <input type="radio" name="starterStatement" value="A" required>
+              <span class="choice-letter">A</span>
+              <span class="choice-text">This is my <strong>first job</strong> since last 6 April and I have <strong>not</strong> been receiving taxable Jobseeker's Allowance, Employment and Support Allowance or taxable Incapacity Benefit.</span>
+            </label>
+
+            <label class="choice-card">
+              <input type="radio" name="starterStatement" value="B">
+              <span class="choice-letter">B</span>
+              <span class="choice-text">This is now my <strong>only job</strong>, but since last 6 April I have had another job, or have previously been receiving taxable Jobseeker's Allowance, Employment and Support Allowance or taxable Incapacity Benefit.</span>
+            </label>
+
+            <label class="choice-card">
+              <input type="radio" name="starterStatement" value="C">
+              <span class="choice-letter">C</span>
+              <span class="choice-text">I have <strong>another job</strong> or receive a State, company or private <strong>pension</strong>.</span>
+            </label>
+            <p class="field-error" data-error-for="starterStatement"></p>
+          </fieldset>
+
+          <fieldset class="choice-group">
+            <legend class="choice-legend">Do you have a student or postgraduate loan? <span class="req">*</span></legend>
+            <div class="segmented" id="loanToggle">
+              <label><input type="radio" name="hasLoan" value="no" required><span>No</span></label>
+              <label><input type="radio" name="hasLoan" value="yes"><span>Yes</span></label>
+            </div>
+            <p class="field-error" data-error-for="hasLoan"></p>
+
+            <div class="sub-panel" id="loanPlans" hidden>
+              <p class="sub-label">Which plan(s) are you repaying? Tick all that apply.</p>
+              <div class="checkbox-grid">
+                <label class="check-chip"><input type="checkbox" name="loanPlan" value="Plan 1"><span>Plan 1</span></label>
+                <label class="check-chip"><input type="checkbox" name="loanPlan" value="Plan 2"><span>Plan 2</span></label>
+                <label class="check-chip"><input type="checkbox" name="loanPlan" value="Plan 4"><span>Plan 4</span></label>
+                <label class="check-chip"><input type="checkbox" name="loanPlan" value="Postgraduate"><span>Postgraduate loan</span></label>
+              </div>
+            </div>
+          </fieldset>
+        </section>
+
+        <!-- ===== STEP 6: EMERGENCY & DOCS ===== -->
+        <section class="step-panel" data-step="5" data-title="Documents" hidden>
+          <div class="panel-head">
+            <span class="panel-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path fill="currentColor" d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm-1 7V3.5L18.5 9H13z"/></svg>
+            </span>
+            <div>
+              <h2>Emergency contact &amp; documents</h2>
+              <p>Almost done — a couple of final details.</p>
+            </div>
+          </div>
+
+          <h3 class="sub-heading">Emergency contact</h3>
+          <div class="field-grid">
+            <div class="field">
+              <label for="emergencyName">Contact name <span class="req">*</span></label>
+              <input type="text" id="emergencyName" name="emergencyName" required placeholder="Full name">
+              <p class="field-error" data-error-for="emergencyName"></p>
+            </div>
+            <div class="field">
+              <label for="emergencyRelation">Relationship <span class="req">*</span></label>
+              <input type="text" id="emergencyRelation" name="emergencyRelation" required placeholder="e.g. Partner, parent">
+              <p class="field-error" data-error-for="emergencyRelation"></p>
+            </div>
+            <div class="field">
+              <label for="emergencyPhone">Contact phone <span class="req">*</span></label>
+              <input type="tel" id="emergencyPhone" name="emergencyPhone" required inputmode="tel" placeholder="07--- --- ---">
+              <p class="field-error" data-error-for="emergencyPhone"></p>
+            </div>
+          </div>
+
+          <h3 class="sub-heading">Right to work documents <span class="opt">(optional — you can supply these later)</span></h3>
+          <div class="upload-grid">
+            <div class="upload-box">
+              <input type="file" id="docId" name="docId" accept=".pdf,.jpg,.jpeg,.png">
+              <label for="docId" class="upload-label">
+                <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path fill="currentColor" d="M19 13v6H5v-6H3v6a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-6h-2zM11 6.83 8.41 9.41 7 8l5-5 5 5-1.41 1.41L13 6.83V16h-2z"/></svg>
+                <strong>Photo ID</strong>
+                <small>Passport or driving licence</small>
+                <span class="upload-name" data-name-for="docId">Choose file…</span>
+              </label>
+            </div>
+            <div class="upload-box">
+              <input type="file" id="docRtw" name="docRtw" accept=".pdf,.jpg,.jpeg,.png">
+              <label for="docRtw" class="upload-label">
+                <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path fill="currentColor" d="M19 13v6H5v-6H3v6a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-6h-2zM11 6.83 8.41 9.41 7 8l5-5 5 5-1.41 1.41L13 6.83V16h-2z"/></svg>
+                <strong>Right to work</strong>
+                <small>Share code, visa or BRP</small>
+                <span class="upload-name" data-name-for="docRtw">Choose file…</span>
+              </label>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===== STEP 7: REVIEW ===== -->
+        <section class="step-panel" data-step="6" data-title="Review" hidden>
+          <div class="panel-head">
+            <span class="panel-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path fill="currentColor" d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg>
+            </span>
+            <div>
+              <h2>Review &amp; submit</h2>
+              <p>Check everything looks right before sending it to payroll.</p>
+            </div>
+          </div>
+
+          <div id="reviewSummary" class="review-summary"></div>
+
+          <fieldset class="choice-group">
+            <label class="choice-card consent">
+              <input type="checkbox" name="consentAccuracy" required>
+              <span class="choice-text">I confirm the information provided is <strong>true and complete</strong> to the best of my knowledge. I understand incorrect bank or tax details may delay my pay.</span>
+            </label>
+            <p class="field-error" data-error-for="consentAccuracy"></p>
+            <label class="choice-card consent">
+              <input type="checkbox" name="consentGdpr" required>
+              <span class="choice-text">I consent to Thorn Baker Group processing my personal data for payroll and employment purposes as described in the <a href="https://www.thornbaker.co.uk/legal_documents/privacy_policy" target="_blank" rel="noopener">Privacy Policy</a>.</span>
+            </label>
+            <p class="field-error" data-error-for="consentGdpr"></p>
+          </fieldset>
+        </section>
+
+        <!-- ===== SUCCESS ===== -->
+        <section class="step-panel success-panel" data-step="7" hidden>
+          <div class="success-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path fill="currentColor" d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg>
+          </div>
+          <h2>Registration submitted</h2>
+          <p class="success-ref">Reference: <strong id="referenceNumber"></strong></p>
+          <p>Thanks — your PAYE registration has been sent to our payroll team.
+             If we need anything else we'll contact you within one working day.</p>
+          <div class="next-steps">
+            <h3>Don't forget</h3>
+            <ol>
+              <li>Download and complete <a href="https://www.thornbaker.co.uk/rails/active_storage/blobs/redirect/eyJfcmFpbHMiOnsibWVzc2FnZSI6IkJBaHBBNitLZ1E9PSIsImV4cCI6bnVsbCwicHVyIjoiYmxvYl9pZCJ9fQ==--2211d457638b6557c6791ef35544cf3a4a6d97c9/Reg%20Pack%20Part%202.pdf" target="_blank" rel="noopener">Registration Pack Part 2</a>.</li>
+              <li>Read your <a href="https://www.thornbaker.co.uk/rails/active_storage/blobs/eyJfcmFpbHMiOnsibWVzc2FnZSI6IkJBaHBBeloxUFE9PSIsImV4cCI6bnVsbCwicHVyIjoiYmxvYl9pZCJ9fQ==--b7c2e229c2840efc2dddba22ab26a5e52b766300/NOW%20Pensions%20Information.pdf" target="_blank" rel="noopener">NOW Pensions information</a>.</li>
+              <li>Bring your right-to-work documents on your first day if you didn't upload them.</li>
+            </ol>
+          </div>
+          <button type="button" class="btn btn-ghost" id="startOver">Start a new registration</button>
+        </section>
+
+        <!-- Nav buttons -->
+        <div class="form-nav" id="formNav">
+          <button type="button" class="btn btn-ghost" id="prevBtn">Back</button>
+          <div class="form-nav-right">
+            <button type="button" class="btn btn-ghost btn-clear" id="clearBtn">Clear form</button>
+            <button type="button" class="btn btn-primary" id="nextBtn">Continue</button>
+          </div>
+        </div>
+      </form>
+    </div>
+
+    <!-- ============ SIDEBAR ============ -->
+    <aside class="side-column">
+      <div class="card downloads-card">
+        <h3>Downloads</h3>
+        <a class="doc-link" href="https://www.thornbaker.co.uk/rails/active_storage/blobs/redirect/eyJfcmFpbHMiOnsibWVzc2FnZSI6IkJBaHBBNitLZ1E9PSIsImV4cCI6bnVsbCwicHVyIjoiYmxvYl9pZCJ9fQ==--2211d457638b6557c6791ef35544cf3a4a6d97c9/Reg%20Pack%20Part%202.pdf" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm-1 7V3.5L18.5 9H13zM12 18l-4-4h2.5v-3h3v3H16l-4 4z"/></svg>
+          <span><strong>Registration Pack Part 2</strong><small>PDF — please download your copy</small></span>
+        </a>
+        <a class="doc-link" href="https://www.thornbaker.co.uk/rails/active_storage/blobs/eyJfcmFpbHMiOnsibWVzc2FnZSI6IkJBaHBBeloxUFE9PSIsImV4cCI6bnVsbCwicHVyIjoiYmxvYl9pZCJ9fQ==--b7c2e229c2840efc2dddba22ab26a5e52b766300/NOW%20Pensions%20Information.pdf" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm-1 7V3.5L18.5 9H13zM12 18l-4-4h2.5v-3h3v3H16l-4 4z"/></svg>
+          <span><strong>NOW Pensions Information</strong><small>PDF — 205 KB</small></span>
+        </a>
+      </div>
+
+      <div class="card help-card">
+        <h3>Need help?</h3>
+        <ul class="help-list">
+          <li>
+            <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15.9 15.9 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.24 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1 11.4 11.4 0 0 0 .57 3.6 1 1 0 0 1-.25 1z"/></svg>
+            <a href="tel:01159472005">0115 9472 005</a>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/></svg>
+            <a href="mailto:nottingham@thornbaker.co.uk">nottingham@thornbaker.co.uk</a>
+          </li>
+        </ul>
+        <p class="help-note">Payroll queries are handled Mon–Fri, 8am–6pm.</p>
+      </div>
+    </aside>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>2026 Thorn Baker Ltd — Recruitment Agency UK</p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
