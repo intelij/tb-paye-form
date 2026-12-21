@@ -400,6 +400,25 @@
     goTo(0);
   });
 
+  /* ---------- Credit widget ---------- */
+  const creditFab      = document.getElementById("creditFab");
+  const creditPanel    = document.getElementById("creditPanel");
+  const creditClose    = document.getElementById("creditClose");
+  const creditBackdrop = document.getElementById("creditBackdrop");
+
+  function setCreditOpen(open) {
+    creditPanel.hidden = !open;
+    creditBackdrop.hidden = !open;
+    creditFab.setAttribute("aria-expanded", String(open));
+    if (open) creditClose.focus({ preventScroll: true });
+  }
+  creditFab.addEventListener("click", () => setCreditOpen(creditPanel.hidden));
+  creditClose.addEventListener("click", () => setCreditOpen(false));
+  creditBackdrop.addEventListener("click", () => setCreditOpen(false));
+  document.addEventListener("keydown", e => {
+    if (e.key === "Escape" && !creditPanel.hidden) setCreditOpen(false);
+  });
+
   /* ---------- Init ---------- */
   loadDraft();
   goTo(0);

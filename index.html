@@ -466,6 +466,27 @@
     </div>
   </footer>
 
+  <!-- ============ FLOATING CREDIT WIDGET ============ -->
+  <button class="credit-fab" id="creditFab" aria-label="About this concept" aria-expanded="false" aria-controls="creditPanel">
+    <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M12 2l1.8 5.2L19 9l-5.2 1.8L12 16l-1.8-5.2L5 9l5.2-1.8L12 2zm7 11 1 3 3 1-3 1-1 3-1-3-3-1 3-1 1-3zM6 15l.8 2.2L9 18l-2.2.8L6 21l-.8-2.2L3 18l2.2-.8L6 15z"/></svg>
+  </button>
+
+  <div class="credit-panel" id="creditPanel" role="dialog" aria-labelledby="creditTitle" hidden>
+    <button class="credit-close" id="creditClose" aria-label="Close">
+      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M19 6.4 17.6 5 12 10.6 6.4 5 5 6.4 10.6 12 5 17.6 6.4 19 12 13.4 17.6 19 19 17.6 13.4 12z"/></svg>
+    </button>
+    <span class="credit-tag">Proof of concept</span>
+    <h3 id="creditTitle">Designed &amp; developed by<br>Khululekani Mkhonza</h3>
+    <a class="credit-email" href="mailto:ks.mkhonza@gmail.com">ks.mkhonza@gmail.com</a>
+    <p class="credit-cta">
+      Got an idea worth building? Whether it's an inspirational solution,
+      a workflow that needs fixing, or a product that needs a fresh pair of
+      eyes — I'd love to hear about it. Let's turn it into something real.
+    </p>
+    <a class="btn btn-primary credit-btn" href="mailto:ks.mkhonza@gmail.com?subject=Inspirational%20solution%20—%20Thorn%20Baker%20concept">Get in touch</a>
+  </div>
+  <div class="credit-backdrop" id="creditBackdrop" hidden></div>
+
   <script src="app.js"></script>
 </body>
 </html>

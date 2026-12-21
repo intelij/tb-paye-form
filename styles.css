@@ -444,6 +444,74 @@ a { color: var(--purple); }
   .brand-name { font-size: 15px; }
 }
 
+/* ---------- Floating credit widget ---------- */
+.credit-fab {
+  position: fixed; right: 24px; bottom: 24px; z-index: 90;
+  width: 56px; height: 56px; border-radius: 50%; border: 0;
+  display: grid; place-items: center; cursor: pointer;
+  background: linear-gradient(135deg, var(--purple) 0%, var(--purple-dark) 100%);
+  color: var(--lime);
+  box-shadow: 0 8px 24px rgba(42, 0, 84, .4), 0 0 0 4px rgba(211,217,43,.25);
+  transition: transform .25s cubic-bezier(.3,1.5,.5,1), box-shadow .25s;
+}
+.credit-fab:hover { transform: scale(1.08) rotate(-6deg); box-shadow: 0 12px 32px rgba(42,0,84,.5), 0 0 0 6px rgba(211,217,43,.35); }
+.credit-fab:active { transform: scale(.96); }
+
+.credit-backdrop {
+  position: fixed; inset: 0; z-index: 95;
+  background: rgba(29, 26, 36, .35);
+  backdrop-filter: blur(2px);
+  animation: fadeIn .25s ease;
+}
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+.credit-panel {
+  position: fixed; right: 24px; bottom: 96px; z-index: 96;
+  width: min(340px, calc(100vw - 48px));
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  box-shadow: var(--shadow-lg);
+  padding: 26px 24px;
+  transform-origin: bottom right;
+  animation: creditIn .3s cubic-bezier(.3,1.3,.5,1);
+}
+.credit-panel[hidden], .credit-backdrop[hidden] { display: none; }
+@keyframes creditIn {
+  from { opacity: 0; transform: translateY(16px) scale(.92); }
+  to   { opacity: 1; transform: none; }
+}
+.credit-panel::after {
+  content: ""; position: absolute; bottom: -8px; right: 32px;
+  width: 16px; height: 16px; transform: rotate(45deg);
+  background: var(--card); border-right: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+.credit-close {
+  position: absolute; top: 12px; right: 12px;
+  width: 30px; height: 30px; border: 0; border-radius: 8px;
+  display: grid; place-items: center; cursor: pointer;
+  background: transparent; color: var(--muted);
+  transition: all .2s;
+}
+.credit-close:hover { background: var(--purple-soft); color: var(--purple); }
+.credit-tag {
+  display: inline-block;
+  font-size: 11px; font-weight: 700; text-transform: uppercase;
+  letter-spacing: .09em; color: var(--purple);
+  background: var(--purple-soft);
+  padding: 5px 12px; border-radius: 999px; margin-bottom: 14px;
+}
+.credit-panel h3 { margin: 0 0 6px; font-size: 19px; line-height: 1.3; letter-spacing: -.01em; }
+.credit-email {
+  display: inline-block; font-size: 14px; font-weight: 600;
+  color: var(--muted); text-decoration: none; margin-bottom: 14px;
+  border-bottom: 1.5px solid var(--lime);
+}
+.credit-email:hover { color: var(--purple); }
+.credit-cta { font-size: 13.5px; color: var(--muted); margin: 0 0 18px; }
+.credit-btn { display: block; text-align: center; text-decoration: none; }
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
   html { scroll-behavior: auto; }
